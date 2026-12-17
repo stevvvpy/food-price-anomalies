@@ -5,3 +5,18 @@
 
 
 Data tersebut nantinya akan dimasukkan ke kaggle untuk mempermudah melakukan load data.
+
+# Visualisasi fitur
+1. `Harga` (termasuk yang lag dan roll mean std): Visualisasi menunjukkan komoditas yang berbeda juga memiliki tingkat harga yang berbeda. Jadi perlu di lakukan transformasi logaritma lalu di standardisasi berdasarkan komoditasnya masing-masing. Intinya masalahnya adalah titik tengahnya tidak serupa, jadi perlu di lakukan transformasi logaritma dan standardisasi.
+2. `CAGR` dan `CQGR` (termasuk yang lag): Visualisasi menunjukkan bahwa komoditas yang berbeda juga memiliki tingkat pertumbuhan yang berbeda. Akan tetapi, titik tengahnya lebih serupa dibandingkan dengan harga. Jadi perlu dilakukan standardisasi global saja.
+3. `QIPA`, `AIPA`, dan `IFPA` (termasuk yang lag): Visualisasi menunjukkan bahwa komoditas yang berbeda memiliki standar deviasi yang berbeda. Jadi perlu dilakukan standardisasi global saja agar standar deviasi menjadi serupa.
+
+## Poin utama
+
+Fitur|Keterangan|Alasan
+--|--|--|
+Harga (lag, roll mean, roll std)|log 1p + standardisasi per komoditas|Skewness dan titik tengah yang berbeda
+CAGR, CQGR (lag)|standardisasi global|Titik tengah yang lebih serupa, hanya standar deviasi berbeda
+QIPA, AIPA, IFPA (lag)|standardisasi global|Titik tengah yang lebih serupa, hanya standar deviasi berbeda
+CAGR, CQGR, IFPA (roll mean)|Standardisasi global|Titik tengah yang lebih serupa, hanya standar deviasi berbeda
+CAGR, CQGR, IFPA (roll std)|log 1p + standardisasi global|Skewness jadi perlu di log transform. Lalu di standardisasi global (bukan per komoditas karena model perlu tau mana yang paling fluktuatif)
